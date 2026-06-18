@@ -17,7 +17,24 @@ leetcode/0001-two-sum/
 **没有 README 的题不算做。**
 
 README 必含 4 段：
-1.题目简述
-2.思路（一段文字 + 关键数据结构）
-3.复杂度分析（时间 + 空间）
-4.我学到了什么 / 易错点
+1. 题目简述
+2. 思路（一段文字 + 关键数据结构）
+3. 复杂度分析（时间 + 空间）
+4. 我学到了什么 / 易错点
+
+## 快速创建新题目录
+
+在 `leetcode/` 下运行：
+
+```bash
+./new_problem.sh 0001 two-sum "Two Sum" Easy https://leetcode.com/problems/two-sum/ "array,hash-table"
+```
+
+会自动生成：
+
+```
+leetcode/0001-two-sum/
+├── solution.py
+├── test_solution.py
+└── README.md
+```
