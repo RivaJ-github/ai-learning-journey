@@ -1,0 +1,132 @@
+\section{什么是向量}
+
+向量的本质可以从三个视角来看：
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{物理视角}：长度 + 方向决定一个向量。
+  \item \textbf{计算机视角}：向量是有序的数字列表（事物的属性列表）。
+  \item \textbf{数学视角}：向量可以是任何东西，只要"两个向量相加"以及"数字与向量相乘"有意义即可。
+\end{itemize}
+
+\begin{keypoint}[核心运算]
+  向量加法、数乘的几何描述和列表描述。
+\end{keypoint}
+
+% ===========================================================
+\section{向量的线性组合、张成的空间和基}
+
+将向量坐标视作\textbf{各方向基}伸缩后再叠加，即基向量数乘后求和。（几何概念和列表概念的和谐统一）
+
+\begin{keypoint}
+选择不同的基向量就构成了不同的坐标系。\\
+因此当我们用数字描述向量时，它总是\textbf{依赖于我们正在使用的基}。
+\end{keypoint}
+
+\begin{definition}[线性组合]
+两个数乘向量的和被称为这两个向量的\textbf{线性组合}：
+\[
+  \vt{w} = a\vt{v}_1 + b\vt{v}_2,\quad a, b \in \R.
+\]
+\end{definition}
+
+\begin{intuition}[标量变化时终点的轨迹]
+\begin{itemize}[leftmargin=2em]
+  \item 固定其中一个标量，让另一个自由变化 $\Rightarrow$ 终点描出一条\textbf{直线}。
+  \item 两个标量同时自由变化：
+    \begin{itemize}
+      \item 一般情况下，可到达平面中的\textbf{每一个点}；
+      \item 若两个向量共线，则终点被限制在一条\textbf{直线}上。
+    \end{itemize}
+\end{itemize}
+\end{intuition}
+
+\begin{definition}[张成的空间 span]
+所有可以表示为给定向量线性组合的向量的集合：
+\[
+  \spann(\vt{v}_1, \dots, \vt{v}_n) = \{\, a_1\vt{v}_1 + \cdots + a_n\vt{v}_n \mid a_i \in \R \,\}.
+\]
+\end{definition}
+
+\begin{definition}[线性相关 / 线性无关]
+若一组向量中存在某一个，可以被表示为其他向量的线性组合（即落在其他向量张成的空间中）（换言之，可以移除其中一个而不减小张成的空间），则称这组向量\textbf{线性相关}；\\
+反之，如果每个向量都给张成的空间添加了一个新的维度，则称为\textbf{线性无关}。
+\end{definition}
+
+\begin{definition}[基]
+向量空间的一组\textbf{基}是张成该空间的一个\emph{线性无关}的向量集。
+\end{definition}
+
+% ===========================================================
+\section{矩阵与线性变换}
+
+\begin{keypoint}[变换 = 函数]
+\textbf{变换}的本质就是函数 —— 把一个向量映射到另一个向量。
+\end{keypoint}
+
+\begin{definition}[线性变换]
+满足以下两条性质的变换：
+\begin{enumerate}[leftmargin=2em, label=(\arabic*)]
+  \item 直线在变换后仍然是直线；
+  \item 原点保持不动。
+\end{enumerate}
+\end{definition}
+
+\begin{intuition}[网格的视角]
+线性变换可以想象成对空间的"挤压与伸展"，但要\textbf{保持网格线平行且等距分布，原点不变}。
+\end{intuition}
+
+\begin{property}[线性变换的性质]
+若向量 $\vt{v} = a\ihat + b\jhat$，则线性变换 $L$ 满足：
+\[
+  L(\vt{v}) = a\,L(\ihat) + b\,L(\jhat).
+\]
+\end{property}
+
+\begin{keypoint}[矩阵 = 变换的"档案"]
+将\textbf{矩阵的列}看作变换后的基向量；矩阵向量乘法
+\[
+  \begin{bmatrix} a & b \\ c & d \end{bmatrix}
+  \begin{bmatrix} x \\ y \end{bmatrix}
+  = x\begin{bmatrix} a \\ c \end{bmatrix} + y\begin{bmatrix} b \\ d \end{bmatrix}
+\]
+本质就是变换后基向量的线性组合，即\textbf{把线性变换作用在给定向量上}。
+\end{keypoint}
+
+% ===========================================================
+\section{矩阵乘法与线性变换的复合}
+
+\begin{intuition}[矩阵乘法的几何意义]
+两个矩阵相乘 = 两个线性变换\textbf{相继作用}（作用顺序\textbf{从右到左}）：
+\[
+  (\mt{A}\mt{B})\vt{v} = \mt{A}\bigl(\mt{B}\vt{v}\bigr).
+\]
+\end{intuition}
+
+\begin{property}[结合律的几何证明]
+由"复合变换"的几何意义直接得到矩阵乘法的结合律：
+\[
+  (\mt{A}\mt{B})\mt{C} = \mt{A}(\mt{B}\mt{C}).
+\]
+因为它们描述的是\textbf{同一个}先 $\mt{C}$ 再 $\mt{B}$ 再 $\mt{A}$ 的复合变换。
+\end{property}
+
+% ===========================================================
+\section{行列式}
+
+\begin{definition}[行列式]
+线性变换\textbf{改变面积（或体积）的比例}称为该变换的\textbf{行列式}，记作 $\det(\mt{M})$。
+\end{definition}
+
+\begin{intuition}[行列式的几何含义]
+\begin{itemize}[leftmargin=2em]
+  \item $\det(\mt{M}) = 0$ $\iff$ 变换将空间\textbf{压缩到了更低维度}（线性相关）。
+  \item $\det(\mt{M}) < 0$ $\iff$ 空间的\textbf{定向}发生了翻转。
+  \item $|\det(\mt{M})|$ $=$ 单位面积/体积变换后的伸缩比例。
+\end{itemize}
+\end{intuition}
+
+\begin{property}[乘法性]
+\[
+  \det(\mt{M}_1 \mt{M}_2) = \det(\mt{M}_1)\cdot \det(\mt{M}_2).
+\]
+\end{property}
