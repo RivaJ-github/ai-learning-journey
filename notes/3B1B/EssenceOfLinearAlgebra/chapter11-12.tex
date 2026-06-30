@@ -1,0 +1,90 @@
+\section{抽象向量空间}
+
+\begin{keypoint}[与坐标系无关]
+行列式与特征向量都\textbf{不依赖于所选的坐标系}：
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{行列式} = 变换对空间的缩放比例，与用哪组基来表示无关；
+  \item \textbf{特征向量} = 变换中"仍停留在自己所张成直线上"的向量，同样与坐标无关。
+\end{itemize}
+\end{keypoint}
+
+向量的本质不在于"一串数字"，而在于它满足的\textbf{运算法则}。只要某类对象的"加法"与"数乘"满足后文的公理，线性代数的全部结论就都对它成立——这正是\textbf{抽象向量空间}的意义。
+
+\subsection{函数也是一种向量}
+
+\begin{intuition}[求导是线性运算]
+求导算子 $\dfrac{d}{dx}$ 满足可加性与齐次性
+\[
+  \frac{d}{dx}(f+g)=\frac{df}{dx}+\frac{dg}{dx},
+  \qquad
+  \frac{d}{dx}(cf)=c\,\frac{df}{dx},
+\]
+因此它是函数空间上的一个\textbf{线性变换}，从而可以用矩阵来表示。
+\end{intuition}
+
+以多项式空间为例，取基 $1, x, x^2, x^3, \ldots$，求导变换的矩阵为
+\[
+\frac{d}{dx}=\begin{bmatrix}
+0 & 1 & 0 & 0 & \cdots \\
+0 & 0 & 2 & 0 & \cdots \\
+0 & 0 & 0 & 3 & \cdots \\
+0 & 0 & 0 & 0 & \cdots \\
+\vdots & \vdots & \vdots & \vdots & \ddots
+\end{bmatrix}.
+\]
+
+\begin{property}[向量空间的八条公理]
+对任意向量 $\vt{u},\vt{v},\vt{w}$ 与标量 $a,b$：
+\begin{enumerate}[leftmargin=2.4em]
+  \item $\vt{u} + (\vt{v} + \vt{w}) = (\vt{u} + \vt{v}) + \vt{w}$ \hfill（加法结合律）
+  \item $\vt{v} + \vt{w} = \vt{w} + \vt{v}$ \hfill（加法交换律）
+  \item 存在零向量 $\vt{0}$，使得对所有 $\vt{v}$ 有 $\vt{v} + \vt{0} = \vt{v}$ \hfill（零元）
+  \item 对每个 $\vt{v}$ 都存在负向量 $-\vt{v}$，使得 $\vt{v} + (-\vt{v}) = \vt{0}$ \hfill（逆元）
+  \item $a(b\vt{v}) = (ab)\vt{v}$ \hfill（数乘结合律）
+  \item $1\vt{v}=\vt{v}$ \hfill（数乘单位元）
+  \item $a(\vt{u} + \vt{v}) = a\vt{u} + a\vt{v}$ \hfill（对向量加法的分配律）
+  \item $(a+b)\vt{v} = a\vt{v} + b\vt{v}$ \hfill（对标量加法的分配律）
+\end{enumerate}
+\end{property}
+
+% ===========================================================
+\section{克莱姆法则与几何解释}
+
+\begin{definition}[正交变换]
+若线性变换 $T$ \textbf{保持点积不变}，即对任意 $\vt{v}, \vt{w}$ 都有
+\[
+  T(\vt{v})\cdot T(\vt{w}) = \vt{v}\cdot\vt{w},
+\]
+则称 $T$ 为\textbf{正交变换}。正交变换保持向量长度与夹角不变（如旋转、反射）。
+\end{definition}
+
+\begin{keypoint}[克莱姆法则]
+对线性方程组 $\mt{A}\vt{x} = \vt{b}$（其中 $\det\mt{A}\ne 0$），解的第 $i$ 个分量为
+\[
+  x_i=\frac{\det \mt{A}_i}{\det\mt{A}},
+\]
+其中 $\mt{A}_i$ 是把 $\mt{A}$ 的\textbf{第 $i$ 列替换为 $\vt{b}$}、其余列保持不变所得到的矩阵。
+\end{keypoint}
+
+\begin{intuition}[几何解释]
+构造一个矩阵 $\mt{M}_i$：以\textbf{标准基为各列}，但把第 $i$ 列替换为解向量 $\vt{x}$，
+\[
+  \mt{M}_i=\begin{bmatrix} \ihat & \cdots & \vt{x} & \cdots & \khat \end{bmatrix}
+  \quad(\vt{x}\ \text{位于第 } i \text{ 列}).
+\]
+它就是单位矩阵第 $i$ 列换成 $\vt{x}$ 的结果，故其（有向）体积
+\[
+  \det\mt{M}_i = x_i.
+\]
+对它整体施加变换 $\mt{A}$（即左乘 $\mt{A}$）：
+\begin{itemize}[leftmargin=2em]
+  \item 各列变为 $\mt{A}$ 的对应列，而第 $i$ 列变为 $\mt{A}\vt{x}=\vt{b}$，于是 $\mt{A}\mt{M}_i=\mt{A}_i$；
+  \item 体积被缩放 $\det\mt{A}$ 倍，故新体积为 $\det\mt{A}\cdot x_i$。
+\end{itemize}
+而这块新体积正是 $\det\mt{A}_i$，两者相等：
+\[
+  x_i\cdot\det\mt{A}=\det\mt{A}_i
+  \;\Longrightarrow\;
+  x_i=\frac{\det\mt{A}_i}{\det\mt{A}}.
+\]
+\end{intuition}
