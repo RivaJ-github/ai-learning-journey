@@ -1,0 +1,350 @@
+\section{逆矩阵、列空间与零空间}
+
+\begin{keypoint}[矩阵的两大用途]
+\textbf{描述空间的变换} \quad 与 \quad \textbf{求解线性方程组}。
+\end{keypoint}
+
+一次线性方程组可以统一写成
+\[
+  \mt{A}\vt{x} = \vt{v},
+\]
+其几何含义：寻找一个向量 $\vt{x}$，使其在经过线性变换 $\mt{A}$ 后落到 $\vt{v}$。
+
+\begin{intuition}[何时有解 / 解的个数]
+\begin{itemize}[leftmargin=2em]
+  \item $\det(\mt{A}) \ne 0$：\textbf{有且仅有}一个 $\vt{x}$；可以通过逆变换 $\mt{A}^{-1}\vt{v}$ 得到。
+  \item $\det(\mt{A}) = 0$：变换将空间\textbf{压缩到更低维度}，没有可用的逆变换。
+    \begin{itemize}
+      \item 若 $\vt{v}$ 恰好落在压缩后的低维子空间中 $\Rightarrow$ 有\textbf{无穷多}个解；
+      \item 否则 $\Rightarrow$ \textbf{无解}。
+    \end{itemize}
+\end{itemize}
+\end{intuition}
+
+\begin{definition}[逆矩阵]
+$\mt{A}^{-1}$ 是 $\mt{A}$ 所代表的线性变换的\textbf{逆变换}，满足
+\[
+  \mt{A}\mt{A}^{-1} = \mt{A}^{-1}\mt{A} = \mt{I}.
+\]
+\end{definition}
+
+\begin{definition}[列空间与秩]
+矩阵 $\mt{A}$ 的\textbf{列空间} $\Col(\mt{A})$ 是其各列张成的空间，也即 $\mt{A}\vt{x}$ 所有可能输出的集合。\\
+$\rank(\mt{A}) := \dim \Col(\mt{A})$，亦即变换后\textbf{输出空间的维数}。
+\end{definition}
+
+\begin{keypoint}[满秩]
+"满秩" 意味着秩等于列的数量。
+\begin{itemize}[leftmargin=2em]
+  \item 零向量必在列空间内（线性变换保持原点不动）。
+  \item \textbf{满秩}时：唯一映射到原点的就是零向量本身。
+  \item \textbf{非满秩}时：会有一系列非零向量被压缩到原点。
+\end{itemize}
+\end{keypoint}
+
+\begin{definition}[零空间 / 核]
+$\Null(\mt{A}) := \{\,\vt{x} \mid \mt{A}\vt{x} = \vt{0}\,\}$，即所有被变换\textbf{压缩到原点}的向量构成的集合。
+\end{definition}
+
+% ===========================================================
+\extrasection{非方阵}
+
+对于任意 $m \times n$ 矩阵：
+\begin{itemize}[leftmargin=2em]
+  \item $m$ 行 $\Rightarrow$ 变换后空间中的向量由 $m$ 个坐标表示（输出空间维度）；
+  \item $n$ 列 $\Rightarrow$ 原始空间有 $n$ 个基向量（输入空间维度）。
+\end{itemize}
+
+\begin{keypoint}
+$m \times n$ 矩阵表示从 $\R^n$ 到 $\R^m$ 的线性变换。
+\end{keypoint}
+
+% ===========================================================
+\section{点积与对偶性}
+
+\begin{definition}[点积的几何含义]
+\[
+  \vt{v} \cdot \vt{w}
+  = (\text{$\vt{v}$ 在 $\vt{w}$ 上的投影长度}) \times |\vt{w}|
+  = (\text{$\vt{w}$ 在 $\vt{v}$ 上的投影长度}) \times |\vt{v}|.
+\]
+\end{definition}
+
+\begin{intuition}[对偶性 Duality]
+两种数学事物之间\textbf{自然而又出乎意料的对应关系}。
+\begin{itemize}[leftmargin=2em]
+  \item 一个\textbf{向量}的对偶，是由它定义的\textbf{线性变换}（多维 $\to$ 一维）。
+  \item 一个``多维 $\to$ 一维" 的\textbf{线性变换}的对偶，是多维空间中的一个\textbf{特定向量}。
+\end{itemize}
+
+把 $1\times n$ 矩阵 $\begin{bmatrix} a_1 & \cdots & a_n \end{bmatrix}$ 与列向量 $\begin{bmatrix} a_1 \\ \vdots \\ a_n \end{bmatrix}$ 同等看待 —— 这就是\textbf{点积本质上是一次降到一维的线性变换}。
+\end{intuition}
+
+% ===========================================================
+\section{叉积}
+
+\subsection{标准介绍}
+
+\begin{definition}[叉积]
+两个三维向量 $\vt{v}, \vt{w}$ 的\textbf{叉积} $\vt{v}\times\vt{w}$ 是一个新的三维向量：
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{大小} = $\vt{v}, \vt{w}$ 围成的平行四边形面积；
+  \item \textbf{方向} = 垂直于 $\vt{v}, \vt{w}$，由\emph{右手定则}确定。
+\end{itemize}
+\end{definition}
+
+\begin{keypoint}
+\begin{itemize}[leftmargin=2em]
+  \item 二维向量"叉积"输出的并不属于同一个二维空间（它是一个数 / 或视为 $z$ 轴向量）。
+  \item 四维及以上空间无法用两向量\textbf{唯一}地确定一个叉积向量。
+\end{itemize}
+\end{keypoint}
+
+\begin{intuition}[二维叉积 = 行列式]
+\[
+  \vt{v} \times \vt{w} = \det\!\begin{bmatrix} \vt{v} & \vt{w} \end{bmatrix}.
+\]
+原因链：
+\begin{itemize}[leftmargin=2em]
+  \item 行列式 = 线性变换 $\mt{A}$ 改变面积的比例；
+  \item $[\vt{v}\ \vt{w}]$ 可视作把基 $\ihat, \jhat$ 变换到 $\vt{v}, \vt{w}$ 的线性变换；
+  \item $\ihat, \jhat$ 围成的单位面积变换后正好是 $\vt{v}, \vt{w}$ 围成的面积 $\Rightarrow$ 即叉积。
+\end{itemize}
+\end{intuition}
+
+\paragraph{三维叉积计算公式}
+\[
+  \vt{v} \times \vt{w}
+  = \det\!\begin{bmatrix}
+    \ihat & v_1 & w_1 \\
+    \jhat & v_2 & w_2 \\
+    \khat & v_3 & w_3 \\
+  \end{bmatrix}
+  = \ihat(v_2 w_3 - v_3 w_2) - \jhat (v_1 w_3 - v_3 w_1) + \khat(v_1 w_2 - v_2 w_1).
+\]
+
+\subsection{线性变换的视角}
+
+\begin{intuition}
+用对偶性来理解三维叉积公式：为什么把基向量 $\ihat,\jhat,\khat$ 塞进行列式的第一列，就能得到正确的叉积？\\
+做法是分三步——先用 $\vt{v},\vt{w}$ 构造一个"三维 $\to$ 一维"的线性变换；再找到它的对偶向量 $\vt{p}$；最后说明 $\vt{p}$ 在几何上恰好就是 $\vt{v}\times\vt{w}$。
+\end{intuition}
+
+\paragraph{Step 1\ \ 构造线性变换}\mbox{}\\
+根据 $\vt{v}$ 和 $\vt{w}$ 定义一个三维到一维的函数
+\[
+  f\!\left(\begin{bmatrix} x \\ y \\ z \end{bmatrix}\right)
+  = \det\!\begin{bmatrix}
+    x & v_1 & w_1 \\
+    y & v_2 & w_2 \\
+    z & v_3 & w_3
+  \end{bmatrix}.
+\]
+$f$ 的几何意义：向量 $(x,y,z)$ 与 $\vt{v}, \vt{w}$ 所围成的平行六面体的\textbf{有向体积}。
+
+\paragraph{Step 2\ \ 寻找对偶向量}\mbox{}\\
+由行列式的性质容易证明 $f$ 是线性的；又因为 $f$ 是一个"三维 $\to$ 一维"的线性变换，根据对偶性，存在唯一的对偶向量 $\vt{p}$，使得
+\[
+  \begin{bmatrix} p_1 \\ p_2 \\ p_3 \end{bmatrix}
+  \cdot
+  \begin{bmatrix} x \\ y \\ z \end{bmatrix}
+  = \det\!\begin{bmatrix}
+    x & v_1 & w_1 \\
+    y & v_2 & w_2 \\
+    z & v_3 & w_3
+  \end{bmatrix}.
+\]
+按第一列展开右边的行列式即得
+\[
+  \vt{p}
+  = \bigl(\,v_2 w_3 - v_3 w_2,\ v_3 w_1 - v_1 w_3,\ v_1 w_2 - v_2 w_1\,\bigr)
+  \;\;\xlongequal{\text{形式上}}\;\;
+  \det\!\begin{bmatrix}
+    \ihat & v_1 & w_1 \\
+    \jhat & v_2 & w_2 \\
+    \khat & v_3 & w_3
+  \end{bmatrix}.
+\]
+
+\paragraph{Step 3\ \ 证明 \texorpdfstring{$\vt{p} = \vt{v}\times\vt{w}$}{p = v × w}}\mbox{}\\
+从两个角度审视等式 $\vt{p}\cdot(x,y,z)^{\mathsf T} = f(x,y,z)$：
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{左边}（点积的几何意义）：$|\vt{p}|$ 乘以 $(x,y,z)$ 在 $\vt{p}$ 方向上的投影长度；
+  \item \textbf{右边}（行列式的几何意义）：$\vt{v}, \vt{w}$ 围成的平行四边形面积，乘以 $(x,y,z)$ 在垂直于 $\vt{v}, \vt{w}$ 方向上的分量。
+\end{itemize}
+两式对任意 $(x,y,z)$ 都成立，所以 $\vt{p}$ 必然满足：方向\textbf{垂直于 $\vt{v}$ 与 $\vt{w}$}，长度等于\textbf{$\vt{v}, \vt{w}$ 围成的平行四边形面积}。这正是叉积的定义，故 $\vt{p} = \vt{v}\times\vt{w}$。
+
+\begin{keypoint}[叉积的等价刻画]
+对任意向量 $\vt{u}$，
+\[
+  \vt{u}\cdot(\vt{v}\times\vt{w})
+  = \det\!\begin{bmatrix} \vt{u} & \vt{v} & \vt{w} \end{bmatrix}
+  = \text{$\vt{u},\vt{v},\vt{w}$ 张成的平行六面体的有向体积}.
+\]
+\end{keypoint}
+
+\section{基变换}
+
+\begin{keypoint}[矩阵乘法的双重身份]
+\[ \mt{A}\vt{x} = \vt{y} \]
+同一个等式有两种读法：
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{变换视角}：$\mt{A}$ 描述空间的变换；原坐标系下的 $\vt{x}$ 被变换到了 $\vt{y}$。
+  \item \textbf{翻译视角}：$\vt{x}$ 是\emph{新}坐标系（以 $\mt{A}$ 的列向量为基）下的坐标，$\vt{y}$ 则是\emph{同一个点}在\emph{旧}（标准）坐标系下的坐标。
+\end{itemize}
+\end{keypoint}
+
+\begin{intuition}[基变换的关键洞见]
+$\mt{A}$ 的列 = 新基在旧坐标系下的表达。\\
+所以 "把新坐标喂给 $\mt{A}$" 就等于 "把它翻译回旧语言"。
+\end{intuition}
+
+\paragraph{相似变换 \texorpdfstring{$\mt{A}^{-1}\mt{M}\mt{A}$}{A⁻¹MA}}\mbox{}\\
+表达式 $\mt{A}^{-1}\mt{M}\mt{A}\vt{x}$ 描述了一种\textbf{语言间的来回翻译}。从右往左逐步解读（设 $\vt{x}$ 是\emph{新}坐标系下的向量）：
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{r@{\ $\to$\ }l}
+$\vt{x}$ & 新坐标系下的向量 \\
+$\mt{A}\vt{x}$ & 翻译回旧坐标系下的同一向量 \\
+$\mt{M}\mt{A}\vt{x}$ & 在旧坐标系下施加变换 $\mt{M}$ 后的结果 \\
+$\mt{A}^{-1}\mt{M}\mt{A}\vt{x}$ & 把结果再翻译回新坐标系
+\end{tabular}
+\end{center}
+
+\begin{keypoint}[相似矩阵的本质]
+$\mt{A}^{-1}\mt{M}\mt{A}$ 与 $\mt{M}$ 描述的是\textbf{同一个线性变换}，只是写在不同坐标系下的表达：
+\[
+  \underbrace{\mt{A}^{-1}}_{\text{译回新}}\;
+  \underbrace{\mt{M}}_{\text{旧坐标系中的变换}}\;
+  \underbrace{\mt{A}}_{\text{译到旧}}.
+\]
+\end{keypoint}
+
+\section{特征向量与特征值}
+
+\begin{definition}[特征向量与特征值]
+\textbf{特征向量}（eigenvector）是线性变换后\textbf{仍停留在自己所张成直线上}的向量。\\
+\textbf{特征值}（eigenvalue）$\lambda$ 是该特征向量在变换后被\textbf{伸缩的比例}。
+\end{definition}
+
+\begin{intuition}[三维旋转]
+对于三维旋转，它的特征向量就是\textbf{旋转轴}。把旋转看成``绕某个轴转一定角度''，远比解读对应的 $3\times3$ 旋转矩阵直观。\\
+又因为旋转不改变向量长度，所以特征值为 $1$。
+\end{intuition}
+
+\paragraph{符号表示与求解}\mbox{}\\
+特征向量 $\vt{v}$ 与特征值 $\lambda$ 满足
+\[
+  \mt{A}\vt{v} = \lambda\vt{v}.
+\]
+变形求解：
+\begin{align*}
+  \mt{A}\vt{v} = \lambda\vt{v} = \lambda\mt{I}\vt{v}
+  \;\Longrightarrow\;
+  (\mt{A} - \lambda\mt{I})\vt{v} = \vt{0}.
+\end{align*}
+
+\begin{keypoint}[特征值方程的解]
+\begin{itemize}[leftmargin=2em]
+  \item $\vt{v} = \vt{0}$ 是\textbf{平凡解}，不是我们想要的。
+  \item 要存在非零解 $\vt{v}$，变换 $\mt{A} - \lambda\mt{I}$ 必须把空间\textbf{压缩到更低维度}，即
+  \[
+    \det(\mt{A} - \lambda\mt{I}) = 0.
+  \]
+  这就是求特征值的\textbf{特征方程}。
+\end{itemize}
+\end{keypoint}
+
+\begin{keypoint}[两点提醒]
+\begin{itemize}[leftmargin=2em]
+  \item 线性变换\textbf{不一定}存在特征向量与特征值，例如二维旋转。
+  \item 属于同一个特征值的特征向量\textbf{可以不止在一条直线上}：例如把所有向量拉伸 $2$ 倍，特征值只有 $2$，但\emph{所有}非零向量都是特征向量。
+\end{itemize}
+\end{keypoint}
+
+\subsection{特征基}
+
+\begin{definition}[特征基 Eigenbasis]
+若选取的一组基向量\textbf{全部是特征向量}，则该变换在这组基下的矩阵是\textbf{对角矩阵}，且对角元就是各自所属的特征值。
+\end{definition}
+
+\begin{intuition}[对角化的思路]
+如果变换 $\mt{A}$ 拥有足够多的特征向量、足以张成整个空间，就可以\textbf{换一套坐标系}，让这些特征向量充当基向量。同一个变换在新坐标系下必然呈现为对角矩阵 —— 这正是\textbf{对角化}，它让计算矩阵高次幂变得极其简单。
+\end{intuition}
+
+\begin{example}[用对角化求斐波那契矩阵的 $n$ 次幂]
+考虑矩阵
+\[
+  \mt{A} = \begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix},
+\]
+逐次计算其幂，可以观察到斐波那契数 $F_n$ 自然浮现：
+\begin{align*}
+\mt{A}^1 &= \begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix}, &
+\mt{A}^2 &= \begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}, &
+\mt{A}^3 &= \begin{bmatrix} 1 & 2 \\ 2 & 3 \end{bmatrix}, &
+\mt{A}^4 &= \begin{bmatrix} 2 & 3 \\ 3 & 5 \end{bmatrix},
+\quad\cdots
+\end{align*}
+猜想
+\[
+  \mt{A}^n = \begin{bmatrix} F_{n-1} & F_n \\ F_n & F_{n+1} \end{bmatrix}.
+\]
+下面用对角化来证明它。
+
+\paragraph{Step 1\ \ 求特征值与特征向量}\mbox{}\\
+由 $\det(\mt{A}-\lambda\mt{I}) = \lambda^2 - \lambda - 1 = 0$ 解得两个特征值
+\[
+  \lambda_{1} = \frac{1+\sqrt5}{2}\ (=\varphi), \qquad
+  \lambda_{2} = \frac{1-\sqrt5}{2}\ (=\psi),
+\]
+对应的特征向量分别为
+\[
+  \begin{bmatrix} 2 \\ 1 + \sqrt5 \end{bmatrix}, \qquad
+  \begin{bmatrix} 2 \\ 1 - \sqrt5 \end{bmatrix}.
+\]
+
+\paragraph{Step 2\ \ 验证特征基下的变换矩阵为对角阵}\mbox{}\\
+以两特征向量为列构成基变换矩阵，计算 $\mt{P}^{-1}\mt{A}\mt{P}$：
+\begin{align*}
+&\begin{bmatrix} 2 & 2 \\ 1 + \sqrt5 & 1 - \sqrt5 \end{bmatrix}^{-1} 
+\begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix}
+\begin{bmatrix} 2 & 2 \\ 1 + \sqrt5 & 1 - \sqrt5 \end{bmatrix} \\
+=&-\frac{1}{4\sqrt5} \begin{bmatrix} 1 - \sqrt5 & -2 \\ -1 - \sqrt5 & 2 \end{bmatrix}
+\begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix}
+\begin{bmatrix} 2 & 2 \\ 1 + \sqrt5 & 1 - \sqrt5 \end{bmatrix} \\
+=&-\frac{1}{4\sqrt5} \begin{bmatrix} -2& -1-\sqrt5 \\ 2& 1-\sqrt5 \end{bmatrix}
+\begin{bmatrix} 2 & 2 \\ 1 + \sqrt5 & 1 - \sqrt5 \end{bmatrix} \\
+=&-\frac{1}{4\sqrt5} \begin{bmatrix} -10-2\sqrt5 &  0 \\ 0 &  10 - 2\sqrt5 \end{bmatrix} \\
+=&\begin{bmatrix} \frac{1+\sqrt5}{2} &  0 \\ 0 &  \frac{1 - \sqrt5}{2} \end{bmatrix}
+= \begin{bmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{bmatrix}. \\
+\end{align*}
+果然得到对角矩阵，对角元正是两个特征值 $\lambda_1=\varphi,\ \lambda_2=\psi$。
+
+\paragraph{Step 3\ \ 借助对角化求 $\mt{A}^n$}\mbox{}\\
+由 $\mt{A} = \mt{P}\,\mt{\Lambda}\,\mt{P}^{-1}$ 得 $\mt{A}^n = \mt{P}\,\mt{\Lambda}^n\,\mt{P}^{-1}$，
+而对角阵的幂只需把对角元各自取 $n$ 次方：
+\begin{align*}
+\mt{A}^n &= \begin{bmatrix} 2 & 2 \\ 1 + \sqrt5 & 1 - \sqrt5 \end{bmatrix} \begin{bmatrix} \frac{1+\sqrt5}{2} &  0 \\ 0 &  \frac{1 - \sqrt5}{2} \end{bmatrix}^n \begin{bmatrix} 2 & 2 \\ 1 + \sqrt5 & 1 - \sqrt5 \end{bmatrix}^{-1}  \\
+&= -\frac{1}{4\sqrt5} \begin{bmatrix} 2 & 2 \\ 1 + \sqrt5 & 1 - \sqrt5 \end{bmatrix} \begin{bmatrix} \frac{1+\sqrt5}{2} &  0 \\ 0 &  \frac{1 - \sqrt5}{2} \end{bmatrix}^n \begin{bmatrix} 1 - \sqrt5 & -2 \\ -1 - \sqrt5 & 2 \end{bmatrix} \\
+&= -\frac{1}{4\sqrt5} \begin{bmatrix} 2\left(\frac{1+\sqrt5}{2}\right)^n & 2\left(\frac{1-\sqrt5}{2}\right)^n  \\
+  2\left(\frac{1+\sqrt5}{2}\right)^{n+1} & 2\left(\frac{1-\sqrt5}{2}\right)^{n+1} \end{bmatrix} \begin{bmatrix} 1 - \sqrt5 & -2 \\ -1 - \sqrt5 & 2 \end{bmatrix} \\
+&= -\frac{1}{2\sqrt5} \begin{bmatrix} \left(\frac{1+\sqrt5}{2}\right)^n & \left(\frac{1-\sqrt5}{2}\right)^n  \\
+  \left(\frac{1+\sqrt5}{2}\right)^{n+1} & \left(\frac{1-\sqrt5}{2}\right)^{n+1} \end{bmatrix} \begin{bmatrix} 1 - \sqrt5 & -2 \\ -1 - \sqrt5 & 2 \end{bmatrix} \\
+  &= -\frac{1}{2\sqrt5} \begin{bmatrix} 
+    -2\left(\frac{1+\sqrt5}{2}\right)^{n-1} + 2\left(\frac{1-\sqrt5}{2}\right)^{n-1} & -2\left(\frac{1+\sqrt5}{2}\right)^{n} + 2\left(\frac{1-\sqrt5}{2}\right)^{n} \\
+    -2\left(\frac{1+\sqrt5}{2}\right)^{n} + 2\left(\frac{1-\sqrt5}{2}\right)^{n} & -2\left(\frac{1+\sqrt5}{2}\right)^{n+1} + 2\left(\frac{1-\sqrt5}{2}\right)^{n+1}
+  \end{bmatrix} \\
+&= \begin{bmatrix} F_{n-1} & F_n \\ F_n & F_{n+1} \end{bmatrix},
+\end{align*}
+其中用到了斐波那契数的闭式表达。猜想得证。
+\end{example}
+
+\begin{keypoint}[比内公式 Binet's Formula]
+上式右上角元素即给出斐波那契数的\textbf{闭式公式}：
+\[
+  F_n = \frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^{n} - \left(\frac{1-\sqrt5}{2}\right)^{n}\right]
+      = \frac{\varphi^{\,n} - \psi^{\,n}}{\sqrt5}.
+\]
+这是``特征值 / 对角化''最经典的应用：把递推关系转化为矩阵幂，再用对角化一举求出通项。
+\end{keypoint}

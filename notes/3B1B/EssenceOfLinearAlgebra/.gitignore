@@ -1,0 +1,9 @@
+dist/
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+.env

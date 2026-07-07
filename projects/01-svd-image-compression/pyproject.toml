@@ -1,0 +1,18 @@
+[project]
+name = "svd-image-compression"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pillow",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+py-modules = ["io", "svd", "viz"]   # 明确声明单个模块
