@@ -1,0 +1,307 @@
+\section{微分中值定理}
+
+\begin{property}[罗尔定理]
+设函数 $f(x)$ 满足以下条件：
+\begin{enumerate}[label=\arabic*.]
+    \item 在闭区间 $[a,b]$ 上连续；
+    \item 在开区间 $(a,b)$ 内可导；
+    \item $f(a) = f(b)$。
+\end{enumerate}
+则在 $(a,b)$ 内至少存在一点 $\xi$，使得
+\[
+f'(\xi) = 0.
+\]
+\end{property}
+
+\begin{keypoint}
+罗尔定理是微分中值定理的特殊情况。其几何意义为：若连续曲线弧的端点等高，且除端点外每点有不垂直于 $x$ 轴的切线，则至少有一条切线平行于 $x$ 轴。
+\end{keypoint}
+
+\begin{property}[微分中值定理（拉格朗日中值定理）]
+设函数 $f(x)$ 满足以下条件：
+\begin{enumerate}[label=\arabic*.]
+    \item 在闭区间 $[a,b]$ 上连续；
+    \item 在开区间 $(a,b)$ 内可导。
+\end{enumerate}
+则在 $(a,b)$ 内至少存在一点 $\xi$，使得
+\[
+f'(\xi) = \frac{f(b) - f(a)}{b - a}.
+\]
+\end{property}
+
+\begin{intuition}
+微分中值定理的几何意义：在曲线上至少存在一点，该点的切线斜率等于连接两端点弦的斜率。
+\end{intuition}
+
+\begin{property}[微分中值定理的适用条件不可省略]
+以下两个反例说明：若定理条件不满足，结论未必成立。
+\end{property}
+
+\begin{example}[反例一：不可导]
+考虑函数 $f(x) = |x|$ 在区间 $[-1,1]$ 上。
+\begin{itemize}
+    \item $f(x)$ 在 $[-1,1]$ 上连续；
+    \item $f(x)$ 在 $x = 0$ 处不可导，故不满足开区间可导的条件。
+\end{itemize}
+此时
+\[
+\frac{f(1) - f(-1)}{1 - (-1)} = \frac{1 - 1}{2} = 0.
+\]
+但 $f'(x) = \begin{cases} -1, & x < 0 \\[2pt] 1, & x > 0 \end{cases}$，不存在 $\xi \in (-1,1)$ 使得 $f'(\xi) = 0$。
+\end{example}
+
+\begin{example}[反例二：不连续]
+考虑函数
+\[
+f(x) = \begin{cases}
+\dfrac{1}{x}, & x \in (0,1], \\
+0, & x = 0.
+\end{cases}
+\]
+在区间 $[0,1]$ 上不连续，但是在$(0,1)$ 上可导。
+\[
+\frac{f(1) - f(0)}{1 - 0} = \frac{1 - 0}{1} = 1.
+\]
+但 $f'(x) = -\frac{1}{x^{2}} < 0$ 在 $(0,1)$ 上恒成立，不存在 $\xi \in (0,1)$ 使得 $f'(\xi) = 1$。
+\end{example}
+
+\begin{keypoint}
+微分中值定理的两个条件（闭区间连续、开区间可导）缺一不可。条件不满足时，结论不一定成立。
+\end{keypoint}
+
+\begin{example}[罗尔定理与常值函数]
+证明：若 $f'(x) = 0$ 在区间 $I$ 上恒成立，则 $f(x)$ 在 $I$ 上为常数。
+\end{example}
+
+\textbf{证明}（反证法）：
+
+假设 $f(x)$ 不是常数函数，则存在两点 $a, b \in I$（设 $a < b$），使得 $f(a) \neq f(b)$。
+
+由微分中值定理，存在 $\xi \in (a,b)$，使得
+\[
+f'(\xi) = \frac{f(b) - f(a)}{b - a}.
+\]
+由于 $f(a) \neq f(b)$ 且 $b - a \neq 0$，故 $f'(\xi) \neq 0$，这与已知条件 $f'(x) = 0$ 矛盾。
+
+因此，$f(x)$ 在 $I$ 上必为常数函数。$\square$
+
+\begin{keypoint}
+此结论表明：在连通区间上，函数的导数完全决定函数的变化。若导数处处为零，则函数不可能有任何变化。
+\end{keypoint}
+
+\section{黎曼和}
+
+设函数 $f(x)$ 在闭区间 $[a,b]$ 上有定义。
+
+\begin{definition}[黎曼和]
+黎曼和的构造分为以下三步：
+
+\medskip
+\noindent\textbf{1. 分割（Partition）}：将区间 $[a,b]$ 分成 $n$ 个小区间，记分割为
+\[
+P = \{x_0, x_1, \ldots, x_n\}, \quad \text{其中 } a = x_0 < x_1 < \cdots < x_n = b.
+\]
+第 $i$ 个子区间的长度记为 $\Delta x_i = x_i - x_{i-1}$。
+
+\medskip
+\noindent\textbf{2. 取样（Tagging）}：在每个子区间 $[x_{i-1}, x_i]$ 中任选一点 $\xi_i$，称为取样点。
+
+\medskip
+\noindent\textbf{3. 求和}：称和式
+\[
+S(f, P, \{\xi_i\}) = \sum_{i=1}^{n} f(\xi_i) \, \Delta x_i
+\]
+为函数 $f$ 关于分割 $P$ 和取样 $\{\xi_i\}$ 的\emph{黎曼和}。
+\end{definition}
+
+\subsection{黎曼可积的判定条件}
+
+\begin{definition}[黎曼可积]
+设函数 $f(x)$ 在闭区间 $[a,b]$ 上有界。对于区间 $[a,b]$ 的任意分割：
+\[
+\pi:\ a = x_0 < x_1 < \cdots < x_n = b,
+\]
+记 $\Delta x_i = x_i - x_{i-1}$，并定义分割的模为 $\|\pi\| = \max\limits_{1 \le i \le n} \Delta x_i$。
+
+在每个小区间 $[x_{i-1}, x_i]$ 上，定义振幅：
+\[
+\omega_i = \sup_{x, y \in [x_{i-1}, x_i]} |f(x) - f(y)|.
+\]
+
+则 $f$ 在 $[a,b]$ 上黎曼可积（记作 $f \in R[a,b]$）的\textbf{充要条件}是：
+\[
+\lim_{\|\pi\| \to 0} \sum_{i=1}^{n} \omega_i \, \Delta x_i = 0.
+\]
+
+等价地，其达布上和与达布下和的极限相等：
+\[
+\overline{\int_a^b} f(x) \, dx = \underline{\int_a^b} f(x) \, dx.
+\]
+\end{definition}
+
+\subsection{原函数的存在性}
+
+\begin{definition}[原函数]
+设函数 $f$ 定义在区间 $I$ 上（可以是开区间或闭区间）。
+称 $f$ 在 $I$ 上\emph{存在原函数}，当且仅当存在可导函数 $F: I \to \mathbb{R}$，使得对任意 $x \in I$，满足
+\[
+F'(x) = f(x).
+\]
+\end{definition}
+
+\subsubsection{原函数与黎曼可积性的关系}
+
+原函数存在与黎曼可积是两个独立的概念，以下两个反例说明这一点。
+
+\begin{example}[存在原函数但不可积]
+考虑函数
+\[
+F(x) = \begin{cases}
+0, & x = 0, \\[4pt]
+x^2 \sin\!\left(\dfrac{1}{x^2}\right), & x \neq 0.
+\end{cases}
+\]
+
+则 $F$ 在 $\mathbb{R}$ 上处处可导，且导数为
+\[
+f(x) = F'(x) = \begin{cases}
+0, & x = 0, \\[4pt]
+\displaystyle 2x \sin\!\left(\dfrac{1}{x^2}\right) - \dfrac{2}{x} \cos\!\left(\dfrac{1}{x^2}\right), & x \neq 0.
+\end{cases}
+\]
+
+但由于 $\dfrac{2}{x} \cos\!\left(\dfrac{1}{x^2}\right)$ 在 $x = 0$ 的任意邻域内无界，故 $f$ 在含原点的任何闭区间上\textbf{无界}。而黎曼可积的必要条件是函数在闭区间上有界，因此 $f$ 在该区间上\emph{不可积}。
+\end{example}
+
+\begin{example}[黎曼可积但不存在原函数]
+考虑符号函数
+\[
+f(x) = \sgn(x) = \begin{cases}
+-1, & x < 0, \\
+0, & x = 0, \\
+1, & x > 0.
+\end{cases}
+\]
+
+$f$ 在 $[-1, 1]$ 上仅有一个跳跃间断点，是有界函数，因此\emph{黎曼可积}。
+
+但 $f$ 在 $[-1, 1]$ 上\textbf{不存在原函数}。这是因为任何导函数都具有介值性（达布定理），而 $\sgn(x)$ 取 $-1$ 和 $1$ 却不取中间值，违反达布定理。
+\end{example}
+
+\section{微积分基本定理}
+
+微积分基本定理是连接黎曼可积与原函数的桥梁。
+
+\begin{theorem}[微积分基本定理]
+设函数 $f$ 在 $[a,b]$ 上连续，则变上限积分函数
+\[
+F(x) = \int_a^x f(t) \, dt, \quad x \in [a,b]
+\]
+满足：
+\begin{enumerate}[label=\arabic*.]
+    \item $F(x)$ 在 $[a,b]$ 上存在；
+    \item $F(x)$ 是 $f(x)$ 的一个原函数，即
+    \[
+    \frac{d}{dx} \int_a^x f(t) \, dt = f(x), \quad \forall x \in (a,b).
+    \]
+\end{enumerate}
+\end{theorem}
+
+反之，若 $f$ 在 $[a,b]$ 上存在原函数 $F$ 且 $f \in R[a,b]$，则牛顿 — 莱布尼茨公式成立：
+\[
+\int_a^b f(x) \, dx = F(b) - F(a).
+\]
+
+\begin{proof}[证明一（使用积分中值定理）]
+根据导数定义，有
+\[
+F'(x) = \lim_{h \to 0} \frac{F(x+h) - F(x)}{h}
+= \lim_{h \to 0} \frac{\displaystyle \int_a^{x+h} f(t) \, dt - \int_a^x f(t) \, dt}{h}.
+\]
+利用积分的区间可加性 $\displaystyle \int_a^{x+h} = \int_a^x + \int_x^{x+h}$，得
+\[
+F'(x) = \lim_{h \to 0} \frac{\displaystyle \int_x^{x+h} f(t) \, dt}{h}.
+\]
+由\textbf{积分中值定理}，存在 $\xi_h$ 介于 $x$ 与 $x+h$ 之间，使得
+\[
+\int_x^{x+h} f(t) \, dt = f(\xi_h) \cdot h.
+\]
+因此
+\[
+F'(x) = \lim_{h \to 0} \frac{f(\xi_h) \cdot h}{h} = \lim_{h \to 0} f(\xi_h).
+\]
+由于 $f$ 在 $x$ 处连续，且当 $h \to 0$ 时 $\xi_h \to x$，故
+\[
+F'(x) = f\left(\lim_{h \to 0} \xi_h\right) = f(x).
+\]
+\end{proof}
+
+\section{泰勒定理}
+
+\begin{theorem}[泰勒定理（带拉格朗日余项）]
+设函数 $f(x)$ 满足以下条件：
+\begin{enumerate}[label=\arabic*.]
+    \item 在闭区间 $[a,b]$ 上具有 $n$ 阶连续导数；
+    \item 在开区间 $(a,b)$ 内具有 $n+1$ 阶导数。
+\end{enumerate}
+则对于任意 $x_0\in [a,b]$ 及任意 $x \in [a,b]$，存在介于 $x_0$ 与 $x$ 之间的实数 $\xi$，使得
+\[
+f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + R_n(x),
+\]
+其中拉格朗日（Lagrange）余项为
+\[
+R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} (x - x_0)^{n+1}.
+\]
+\end{theorem}
+
+\begin{keypoint}
+泰勒定理的核心思想：用多项式逼近光滑函数。当 $n \to \infty$ 时，若余项 $R_n(x) \to 0$，则函数可展开为泰勒级数。特别地，当 $x_0 = 0$ 时，称为麦克劳林（Maclaurin）公式。
+\end{keypoint}
+
+\begin{intuition}
+泰勒公式的几何意义：在 $x_0$ 附近，函数 $f(x)$ 可以用一个 $n$ 次多项式来近似，该多项式在 $x_0$ 处与 $f(x)$ 具有相同的前 $n$ 阶导数值。阶数 $n$ 越高，逼近效果越好。
+\end{intuition}
+
+\subsection{常见函数的泰勒展开示例}
+
+\begin{example}[$\sin x$ 的三阶麦克劳林展开（$x_0 = 0$）]
+在 $x_0 = 0$ 处展开 $\sin x$ 至三阶（$n = 3$）。由于
+\[
+\sin^{(0)}(0) = 0,\quad \sin^{(1)}(0) = 1,\quad \sin^{(2)}(0) = 0,\quad \sin^{(3)}(0) = -1,
+\]
+故三阶泰勒多项式为
+\[
+\sin x = x - \frac{x^3}{3!} + R_3(x),
+\]
+其中拉格朗日余项
+\[
+R_3(x) = \frac{\sin^{(4)}(\xi)}{4!} x^4 = \frac{\sin \xi}{24} x^4, \quad \xi \text{ 位于 } 0 \text{ 与 } x \text{ 之间}.
+\]
+\end{example}
+
+\begin{keypoint}
+当 $x \in [-1, 1]$ 时，由于 $|\sin \xi| \le 1$ 且 $|x| \le 1$，故
+\[
+|R_3(x)| = \left|\frac{\sin \xi}{24} x^4\right| \le \frac{1}{24} \cdot 1^4 = \frac{1}{24} \approx 0.0417.
+\]
+这表明在 $[-1,1]$ 上用 $x - \frac{x^3}{6}$ 逼近 $\sin x$，最大误差不超过 $0.042$。
+\end{keypoint}
+
+\begin{example}[$e^x$ 的三阶麦克劳林展开（$x_0 = 0$）]
+在 $x_0 = 0$ 处展开 $e^x$ 至三阶（$n = 3$）。由于 $(e^x)^{(k)} = e^x$ 对任意 $k$ 成立，且 $e^0 = 1$，故
+\[
+e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + R_3(x),
+\]
+其中拉格朗日余项
+\[
+R_3(x) = \frac{e^\xi}{4!} x^4 = \frac{e^\xi}{24} x^4, \quad \xi \text{ 位于 } 0 \text{ 与 } x \text{ 之间}.
+\]
+\end{example}
+
+\begin{keypoint}
+当 $x \in [-0.5, 0.5]$ 时，由于 $e^\xi$ 在 $(-0.5, 0.5)$ 上单调递增，故 $e^\xi < e^{0.5} \approx 1.6487$，且 $|x| \le 0.5$，因此
+\[
+|R_3(x)| = \left|\frac{e^\xi}{24} x^4\right| \le \frac{e^{0.5}}{24} \cdot (0.5)^4 = \frac{1.6487}{24} \cdot 0.0625 \approx 0.00429.
+\]
+这表明在 $[-0.5, 0.5]$ 上用 $1 + x + \frac{x^2}{2} + \frac{x^3}{6}$ 逼近 $e^x$，最大误差不超过 $0.0043$。
+\end{keypoint}

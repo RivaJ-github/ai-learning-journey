@@ -1,0 +1,148 @@
+\documentclass[11pt]{ctexart}
+
+% ============ 页面与排版 ============
+\usepackage{geometry}
+\geometry{a4paper, margin=2.4cm}
+\usepackage{anyfontsize}
+\usepackage{enumitem}
+\setlength{\parskip}{1.0ex plus 0.2ex}
+\linespread{1.15}
+
+% ============ 数学 ============
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{extarrows}  % 提供 \xlongequal 等可伸缩带注的箭头/等号
+
+% ============ 颜色与盒子（笔记风格的核心）============
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% ============ 图与链接 ============
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=teal,
+  citecolor=teal,
+}
+
+% ============ 笔记专用环境 ============
+% 统一计数器（按 section 重置）
+\newcounter{noteblock}[section]
+\renewcommand{\thenoteblock}{\thesection.\arabic{noteblock}}
+
+% 定义：蓝色
+\newtcolorbox[use counter=noteblock]{definition}[1][]{%
+  enhanced, breakable, colback=blue!4, colframe=blue!55!black,
+  fonttitle=\bfseries, coltitle=white,
+  title={定义~\thenoteblock\ifx\\#1\\\else~（#1）\fi},
+  left=2mm, right=2mm, top=1mm, bottom=1mm,
+  attach boxed title to top left={xshift=4mm, yshift=-2mm},
+  boxed title style={colback=blue!55!black, sharp corners},
+  sharp corners=south,
+}
+
+% 性质 / 定理：紫色
+\newtcolorbox[use counter=noteblock]{property}[1][]{%
+  enhanced, breakable, colback=violet!4, colframe=violet!60!black,
+  fonttitle=\bfseries, coltitle=white,
+  title={性质~\thenoteblock\ifx\\#1\\\else~（#1）\fi},
+  left=2mm, right=2mm, top=1mm, bottom=1mm,
+  attach boxed title to top left={xshift=4mm, yshift=-2mm},
+  boxed title style={colback=violet!60!black, sharp corners},
+  sharp corners=south,
+}
+
+% 定理：深蓝色
+\newtcolorbox[use counter=noteblock]{theorem}[1][]{%
+  enhanced, breakable, colback=cyan!4, colframe=cyan!60!black,
+  fonttitle=\bfseries, coltitle=white,
+  title={定理~\thenoteblock\ifx\\#1\\\else~（#1）\fi},
+  left=2mm, right=2mm, top=1mm, bottom=1mm,
+  attach boxed title to top left={xshift=4mm, yshift=-2mm},
+  boxed title style={colback=cyan!60!black, sharp corners},
+  sharp corners=south,
+}
+
+% 几何直觉：绿色（3B1B 风格的核心）
+\newtcolorbox{intuition}[1][几何直觉]{%
+  enhanced, breakable, colback=green!5, colframe=ForestGreen,
+  fonttitle=\bfseries, coltitle=white,
+  title={#1},
+  left=2mm, right=2mm, top=1mm, bottom=1mm,
+  attach boxed title to top left={xshift=4mm, yshift=-2mm},
+  boxed title style={colback=ForestGreen, sharp corners},
+  sharp corners=south,
+}
+
+% 例子：橙色
+\newtcolorbox[use counter=noteblock]{example}[1][]{%
+  enhanced, breakable, colback=orange!5, colframe=orange!70!black,
+  fonttitle=\bfseries, coltitle=white,
+  title={例~\thenoteblock\ifx\\#1\\\else~（#1）\fi},
+  left=2mm, right=2mm, top=1mm, bottom=1mm,
+  attach boxed title to top left={xshift=4mm, yshift=-2mm},
+  boxed title style={colback=orange!70!black, sharp corners},
+  sharp corners=south,
+}
+
+% 要点 / 备注：灰色侧边线
+\newtcolorbox{keypoint}[1][要点]{%
+  enhanced, breakable, colback=gray!5, colframe=gray!50,
+  boxrule=0pt, leftrule=3pt,
+  sharp corners, fonttitle=\bfseries,
+  title={#1}, coltitle=black,
+  attach title to upper, after title={\ \ },
+}
+
+% TODO 提醒：红色，用于占位、未完成内容
+\newtcolorbox{todo}{%
+  enhanced, breakable, colback=red!5, colframe=red!60!black,
+  boxrule=0pt, leftrule=3pt, sharp corners,
+  fonttitle=\bfseries, title={TODO}, coltitle=red!60!black,
+  attach title to upper, after title={\ \ },
+}
+
+% ============ 常用数学速写 ============
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vt}[1]{\vec{\boldsymbol{#1}}}    % 向量加粗带箭头
+\newcommand{\mt}[1]{\boldsymbol{#1}}           % 矩阵加粗
+\newcommand{\ihat}{\hat{\boldsymbol{\imath}}}
+\newcommand{\jhat}{\hat{\boldsymbol{\jmath}}}
+\newcommand{\khat}{\hat{\boldsymbol{k}}}
+% 额外小节：不参与正文编号，标题加"附"字标识、字号略小，仍写入目录
+\newcommand{\extrasection}[1]{%
+  \section*{\large 附\ \ #1}%
+  \addcontentsline{toc}{section}{附\ #1}%
+}
+
+\DeclareMathOperator{\spann}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\sgn}{sgn}
+
+% ============ 标题 ============
+\title{\bfseries 微积分\\[0.3em]}
+\author{学习笔记}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\input{w02-mvt-ftc-taylor.tex}
+\input{w02-uniform-convergence.tex}
+
+\end{document}

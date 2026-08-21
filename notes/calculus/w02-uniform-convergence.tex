@@ -1,0 +1,185 @@
+\section{逐点收敛与一致收敛}
+设函数列 $f_n(x)$ 定义在集合 $E$ 上，极限函数为 $f$（均为实值或复值函数）。
+\begin{definition}[逐点收敛（Pointwise Convergence）]
+\[
+\forall x \in E, \forall \varepsilon > 0, \exists N \in \mathbb{N}^+, \forall n \ge N, |f_n(x) - f(x)| < \varepsilon.
+\]
+则称 $f_n$ 在 $E$ 上\emph{逐点收敛}于 $f$，记作 $f_n \xrightarrow{p.w.} f$。
+\end{definition}
+
+\begin{definition}[一致收敛（Uniform Convergence）]
+设函数列 $f_n(x)$ 定义在集合 $E$ 上，极限函数 $f$（均为实值或复值函数）。
+\[
+\forall \varepsilon > 0, \exists N \in \mathbb{N}^+, \forall x \in E, \forall n \ge N, |f_n(x) - f(x)| < \varepsilon.
+\]
+则称 $f_n$ 在 $E$ 上\emph{一致收敛}于 $f$，记作 $f_n \rightrightarrows f$。
+\end{definition}
+
+\begin{intuition}
+逐点收敛要求"先固定 $x$，再找 $N$"——不同的 $x$ 允许有不同的收敛速度（$N$ 可以依赖于 $x$）。
+一致收敛要求"先固定 $\varepsilon$，再找统一的 $N$"——同一个 $N$ 适用于所有 $x \in E$，即收敛速度全局一致。
+\end{intuition}
+
+\begin{keypoint}
+逐点收敛是一致收敛的必要条件，但非充分条件。一致收敛强于逐点收敛：
+\[
+f_n \rightrightarrows f \quad \Longrightarrow \quad f_n \xrightarrow{p.w.} f,
+\]
+但逆命题不成立。
+\end{keypoint}
+
+\subsection{sup 范数刻画}
+
+\begin{definition}[sup 范数（上确界范数）]
+对定义在 $E$ 上的有界函数 $g$，定义其 sup 范数为
+\[
+\|g\| := \sup_{x \in E} |g(x)|.
+\]
+\end{definition}
+
+\begin{theorem}[一致收敛的 sup 范数刻画]
+函数列 $f_n$ 在 $E$ 上一致收敛于 $f$，当且仅当
+\[
+\lim_{n \to \infty} \|f_n - f\| = 0.
+\]
+\end{theorem}
+
+\begin{example}[逐点收敛但不一致收敛的经典反例]
+设 $f_n(x) = x^n$，定义在 $[0,1]$ 上。下面证明 $f_n$ 在 $[0,1]$ 上逐点收敛，但\emph{不一致}收敛。
+
+\textbf{逐点收敛性。} 分两种情况讨论：
+\begin{itemize}
+    \item 当 $0 \le x < 1$ 时，$\displaystyle\lim_{n \to \infty} x^n = 0$；
+    \item 当 $x = 1$ 时，$f_n(1) = 1$ 对所有 $n$ 成立，故 $\displaystyle\lim_{n \to \infty} f_n(1) = 1$。
+\end{itemize}
+因此极限函数为
+\[
+f(x) = \begin{cases}
+0, & 0 \le x < 1, \\
+1, & x = 1.
+\end{cases}
+\]
+即 $f_n \xrightarrow{p.w.} f$ 于 $[0,1]$。
+
+\textbf{不一致收敛性。} 计算 sup 范数：
+\[
+\|f_n - f\| = \sup_{x \in [0,1]} |f_n(x) - f(x)|.
+\]
+逐点分析被积表达式：
+\begin{itemize}
+    \item 在 $x = 1$ 处，$|f_n(1) - f(1)| = |1 - 1| = 0$；
+    \item 在 $0 \le x < 1$ 处，$|f_n(x) - f(x)| = |x^n - 0| = x^n$。
+\end{itemize}
+由于 $\displaystyle\sup_{x \in [0,1)} x^n = 1$（对任意 $n$，当 $x \to 1^-$ 时 $x^n \to 1$），故
+\[
+\|f_n - f\| = \sup_{x \in [0,1]} |x^n - f(x)| = 1 \neq 0 \quad \text{对所有 } n.
+\]
+因此 $\displaystyle\lim_{n \to \infty} \|f_n - f\| = 1 \neq 0$，由 sup 范数刻画知 $f_n$ \emph{不一致收敛}于 $f$。
+\end{example}
+
+\begin{example}[逐点极限与积分极限不可交换]
+设 $g_n(x) = n^2 x (1-x)^n$，定义在 $[0,1]$ 上。下面说明 $\displaystyle\lim_{n\to\infty}\int_0^1 g_n(x)\,dx$ 与 $\displaystyle\int_0^1\lim_{n\to\infty}g_n(x)\,dx$ 可以不相等。
+
+\textbf{第一步：计算逐点极限。}
+对固定的 $x \in (0,1)$，由于指数衰减快于多项式增长，故
+\[
+\lim_{n \to \infty} g_n(x) = \lim_{n \to \infty} n^2 x (1-x)^n = 0.
+\]
+在端点处，$g_n(0) = 0$，$g_n(1) = 0$，亦成立。因此逐点极限函数为
+\[
+g(x) = \lim_{n \to \infty} g_n(x) \equiv 0, \quad x \in [0,1],
+\]
+从而
+\[
+\int_0^1 \lim_{n \to \infty} g_n(x)\,dx = \int_0^1 0\,dx = 0.
+\]
+
+\textbf{第二步：计算积分极限。} 作代换 $t = 1-x$，则 $x = 1-t$，$dx = -dt$；当 $x=0$ 时 $t=1$，当 $x=1$ 时 $t=0$，于是
+\begin{align*}
+\int_0^1 g_n(x)\,dx
+&= n^2 \int_0^1 x(1-x)^n\,dx \\
+&= n^2 \int_0^1 (1-t)\,t^n\,dt \\
+&= n^2 \left[\int_0^1 t^n\,dt - \int_0^1 t^{n+1}\,dt\right] \\
+&= n^2 \left[\frac{1}{n+1} - \frac{1}{n+2}\right] \\
+&= \frac{n^2}{(n+1)(n+2)}.
+\end{align*}
+于是
+\[
+\lim_{n \to \infty} \int_0^1 g_n(x)\,dx = \lim_{n \to \infty} \frac{n^2}{(n+1)(n+2)} = 1.
+\]
+
+\textbf{结论：}
+\[
+\int_0^1 \lim_{n \to \infty} g_n(x)\,dx = 0 \quad \neq \quad 1 = \lim_{n \to \infty} \int_0^1 g_n(x)\,dx.
+\]
+这表明在缺乏一致收敛（或有界收敛定理等额外条件）时，极限运算与积分运算不可随意交换。
+\end{example}
+
+\subsection{一致柯西准则（Uniform Cauchy Criterion）}
+
+\begin{theorem}[一致柯西准则]
+设函数列 $\{f_n(x)\}$ 定义在集合 $E$ 上。$\{f_n(x)\}$ 在 $E$ 上一致收敛的充分必要条件为：
+\[
+\forall \varepsilon > 0,\; \exists N \in \mathbb{N}^+,\; \forall m, n \ge N,\; \forall x \in E,\quad |f_n(x) - f_m(x)| < \varepsilon.
+\]
+\end{theorem}
+
+\begin{keypoint}
+当函数列的极限函数 $f(x)$ 不易求出或未知时，此准则是证明一致收敛的利器。
+\end{keypoint}
+
+\subsubsection{魏尔斯特拉斯 M 判别法（Weierstrass M-test）}
+
+\begin{theorem}[魏尔斯特拉斯 M 判别法]
+设函数项级数 $\displaystyle\sum_{n=1}^{\infty} f_n(x)$ 定义在集合 $E$ 上。如果存在一系列非负常数 $\{M_n\}$，使得
+\[
+\forall x \in E,\; \forall n \in \mathbb{N}^+,\quad |f_n(x)| \le M_n,
+\]
+且常数项级数 $\displaystyle\sum_{n=1}^{\infty} M_n$ 收敛，则 $\displaystyle\sum_{n=1}^{\infty} f_n(x)$ 在 $E$ 上\emph{一致收敛}。
+\end{theorem}
+
+\begin{example}[一致收敛的 M 判别法应用]
+证明级数 $\displaystyle\sum_{n=1}^{\infty} \frac{\sin(nx)}{n^2}$ 在 $\mathbb{R}$ 上一致收敛。
+
+\textbf{证明。} 对任意 $x \in \mathbb{R}$ 和 $n \in \mathbb{N}^+$，有
+\[
+\left|\frac{\sin(nx)}{n^2}\right| \le \frac{1}{n^2}.
+\]
+取 $M_n = \dfrac{1}{n^2}$。由于 $\displaystyle\sum_{n=1}^{\infty} M_n = \sum_{n=1}^{\infty} \frac{1}{n^2}$ 收敛（$p$-级数，$p=2>1$），
+由魏尔斯特拉斯 M 判别法，$\displaystyle\sum_{n=1}^{\infty} \frac{\sin(nx)}{n^2}$ 在 $\mathbb{R}$ 上一致收敛。$\hfill\blacksquare$
+\end{example}
+
+\subsection{一致收敛与连续性}
+
+\begin{theorem}[一致收敛的极限定理]
+设 $\{f_n\}$ 是定义在 $E$ 上的连续函数列，且 $f_n \rightrightarrows f$ 于 $E$，则极限函数 $f$ 在 $E$ 上也连续。
+\end{theorem}
+
+\begin{proof}
+对任意 $x_0 \in E$，需证 $f$ 在 $x_0$ 处连续。任给 $\varepsilon > 0$：
+
+\textbf{第一步（一致收敛）。} 因 $f_n \rightrightarrows f$，对 $\dfrac{\varepsilon}{3}$，存在 $N \in \mathbb{N}^+$，使得
+\[
+\forall n \ge N,\; \forall x \in E:\quad |f_n(x) - f(x)| < \frac{\varepsilon}{3}.
+\]
+取定一个这样的 $N$。
+
+\textbf{第二步（$f_N$ 的连续性）。} 因 $f_N$ 在 $x_0$ 处连续，存在 $\delta > 0$，使得
+\[
+|x - x_0| < \delta \;\Longrightarrow\; |f_N(x) - f_N(x_0)| < \frac{\varepsilon}{3}.
+\]
+
+\textbf{第三步（三角不等式）。} 当 $|x - x_0| < \delta$ 时，
+\begin{align*}
+|f(x) - f(x_0)|
+&= |f(x) - f_N(x) + f_N(x) - f_N(x_0) + f_N(x_0) - f(x_0)| \\
+&\le |f(x) - f_N(x)| + |f_N(x) - f_N(x_0)| + |f_N(x_0) - f(x_0)| \\
+&< \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon.
+\end{align*}
+
+故 $f$ 在 $x_0$ 处连续。由 $x_0$ 的任意性，$f$ 在 $E$ 上连续。$\hfill\blacksquare$
+\end{proof}
+
+\begin{keypoint}
+此定理说明：一致收敛是保证"极限函数保持连续性"的充分条件。逐点收敛不能保证此性质（见前述 $x^n$ 反例）。
+\end{keypoint}
